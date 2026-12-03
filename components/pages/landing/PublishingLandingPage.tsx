@@ -5,9 +5,7 @@ import {
     ArrowRight, Phone, Mail, MapPin, Send, Star, X, BadgeCheck, Check, Plus,
     PenTool, SpellCheck, Palette, LayoutTemplate, Globe, Megaphone, Headphones, MonitorSmartphone,
     CalendarDays, PhoneCall, Trophy, BookOpen, Users, Percent, Crown, ShieldCheck, Handshake,
-    FileText, Rocket, Search, Award,
-    Leaf,
-    Bird,
+    FileText, Rocket, Search, Award, TreePine, Gift,
 } from "lucide-react";
 import CallBar from "./CallBar";
 import ContactForm from "@/components/Contact-form";
@@ -301,7 +299,7 @@ function TrustStars({ rating, size = 22 }: { rating: number; size?: number }) {
 }
 
 
-const TICKER_TEXT = "Thanksgiving Special! Publish Your Dream Book with Professional Publishing Services – Get 50% OFF!";
+const TICKER_TEXT = "This Christmas, Make Your Publishing Dream Come True – Enjoy 50% OFF!";
 
 const TickerContent = () => (
     <span
@@ -313,9 +311,9 @@ const TickerContent = () => (
             paddingRight: 40,
         }}
     >
-        <Leaf size={18} color="#FCD34D" fill="#F59E0B" strokeWidth={2} />
+        <TreePine size={18} color="#BBF7D0" fill="#15803D" strokeWidth={2} />
         <span style={{ fontWeight: 600 }}>{TICKER_TEXT}</span>
-        <Bird size={18} color="#FDE68A" fill="#B45309" strokeWidth={2} />
+        <Gift size={18} color="#FECACA" fill="#DC2626" strokeWidth={2} />
     </span>
 );
 
@@ -330,7 +328,7 @@ function Header() {
     }, []);
     return (
         <header className={`pb-header ${scrolled ? "scrolled" : ""}`}>
-             <div className="cb-ticker mb-4 -mt-5"  role="marquee" aria-label={TICKER_TEXT}>
+            <div className="cb-ticker mb-4 -mt-5" role="marquee" aria-label={TICKER_TEXT}>
                 <div className="cb-ticker-track" aria-hidden="true">
                     {[0, 1].map((group) => (
                         <div className="cb-ticker-group" key={group}>
@@ -388,19 +386,19 @@ function Hero() {
 
     return (
         <section className="pb-hero">
-                
-                    <img
-                        src="/images/page/thanksgiving2.webp"
-                        alt=""
-                        className="absolute inset-0 h-full w-full object-cover [mask-image:linear-gradient(to_bottom,black,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black,transparent)]"
-                    />
-                    {/* Black overlay */}
-                    <div className="pointer-events-none absolute inset-0 bg-black/50" aria-hidden="true" />
 
-                    {/* Your content goes here; z-10 keeps it above the overlay */}
-                    
-                
-                          
+            <img
+                src="/images/page/christmas1.jpg"
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover [mask-image:linear-gradient(to_bottom,black,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black,transparent)]"
+            />
+            {/* Black overlay */}
+            <div className="pointer-events-none absolute inset-0 bg-black/50" aria-hidden="true" />
+
+            {/* Your content goes here; z-10 keeps it above the overlay */}
+
+
+
             <div className="pb-hero-dots" />
             <div className="pb-hero-glow" />
             <div className="pb-inner pb-hero-inner">
@@ -666,7 +664,7 @@ function Testimonials() {
                                         <span className="pb-tp-avatar" aria-hidden="true">{name.split(" ").map((n) => n[0]).join("").slice(0, 2)}</span>
                                         <div>
                                             <p className="pb-tp-name">{name}</p>
-                                            
+
                                         </div>
                                     </header>
                                     <div className="pb-tp-rowline">
@@ -675,7 +673,7 @@ function Testimonials() {
                                     </div>
                                     <h3 className="pb-tp-title">{title}</h3>
                                     <p className="pb-tp-text">{quote}</p>
-                                   
+
                                 </article>
                             </div>
                         ))}
@@ -690,7 +688,7 @@ function Testimonials() {
                     </div>
                 )}
 
-                
+
             </div>
         </section>
     );
@@ -769,8 +767,8 @@ function Footer() {
                 </div>
             </div>
             <div className="pb-footer-bottom">
-                <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
                 <nav aria-label="Legal">{LEGAL_LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</nav>
+                <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved. Bexley Publishing is a publishing brand operated by NY TIME PUBLISHING LLC.</p>
             </div>
         </footer>
     );
@@ -1053,8 +1051,9 @@ export default function PublishingLandingPage() {
                 .pb-badge-50.corner { position: absolute; top: -26px; right: 26px; margin: 0; }
                 .pb-footer-card-h { color: white; font-weight: 900; font-size: 24px; text-transform: uppercase; line-height: 1.1; }
                 .pb-footer-card-sub { margin: 6px 0 22px; font-size: 14px; }
-                .pb-footer-bottom { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 24px 64px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; }
-                .pb-footer-bottom nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+                .pb-footer-bottom { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 24px 64px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; font-size: 13px; }
+                .pb-footer-bottom nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; }
+                .pb-footer-bottom p { color: rgba(255,255,255,0.45); line-height: 1.6; }
                 .pb-footer-bottom a:hover { color: var(--red); }
 
                 /* ═══ POPUP (web only) ═══ (the form is styled by landingPopupTheme) */
@@ -1284,7 +1283,7 @@ export default function PublishingLandingPage() {
                     covers={[14, 15, 16]}
                     badge
                 />
-                
+
                 <Portfolio />
                 <Services />
                 <CtaBand

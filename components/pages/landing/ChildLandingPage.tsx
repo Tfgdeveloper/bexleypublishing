@@ -4,8 +4,9 @@ import { AnimatePresence, motion, useInView, Variants } from "framer-motion";
 import {
     ArrowRight, MessageCircle, Phone, Mail, MapPin, Send, Star, X, BadgeCheck,
     ShieldCheck, Users, Wallet, Timer, RefreshCw, Lightbulb, Clock, LayoutGrid, Award, ImageIcon, Sparkles,
-    Globe, Leaf,
-    Bird,
+    Globe,
+    TreePine,
+    Gift,
 } from "lucide-react";
 import CallBar from "./CallBar";
 import ContactForm from "@/components/Contact-form";
@@ -222,13 +223,13 @@ function Wave({ fill, flip = false }: { fill: string; flip?: boolean }) {
 ══════════════════════════════════════════════════════════════ */
 
 const TICKER_TEXT =
-    "Thanksgiving Special! Bring Your Children’s Book to Life – Get 50% OFF on Publishing Today!";
+    "Christmas Special! Make Your Children's Book Shine – Get 50% OFF on Publishing!";
 
 const TickerContent = () => (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 8, whiteSpace: "nowrap" }}>
-        <Leaf size={16} color="#FFFFFF" fill="#FBBF24" strokeWidth={2} style={{ flexShrink: 0 }} />
-        <span>{TICKER_TEXT}</span>
-        <Bird size={16} color="#FFFFFF" fill="#B45309" strokeWidth={2} style={{ flexShrink: 0 }} />
+        <TreePine size={18} color="#BBF7D0" fill="#15803D" strokeWidth={2} />
+        <span style={{ fontWeight: 600 }}>{TICKER_TEXT}</span>
+        <Gift size={18} color="#FECACA" fill="#DC2626" strokeWidth={2} />
     </span>
 );
 
@@ -460,11 +461,6 @@ function Testimonials() {
 }
 
 /* ══════════════════════════════════════════════════════════════
-   GET STARTED POPUP (web only — opened by getStarted())
-══════════════════════════════════════════════════════════════ */
-
-
-/* ══════════════════════════════════════════════════════════════
    FOOTER
 ══════════════════════════════════════════════════════════════ */
 function Footer() {
@@ -500,8 +496,8 @@ function Footer() {
                 </div>
             </div>
             <div className="cb-footer-bottom">
-                <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
                 <nav aria-label="Legal">{LEGAL_LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</nav>
+                <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved. Bexley Publishing is a publishing brand operated by NY TIME PUBLISHING LLC.</p>
             </div>
         </footer>
     );
@@ -748,9 +744,10 @@ export default function ChildLandingPage() {
                 .cb-footer-line { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; margin-bottom: 8px; transition: color 0.2s ease; }
                 .cb-footer-line svg { color: var(--red); flex-shrink: 0; margin-top: 3px; }
                 a.cb-footer-line:hover { color: white; }
-                .cb-footer-bottom { max-width: 1200px; margin: 0 auto; padding: 24px 64px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; }
-                .cb-footer-bottom nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
-                .cb-footer-bottom a:hover { color: var(--red); }
+                .cb-footer-bottom { max-width: 1200px; margin: 0 auto; padding: 24px 64px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; font-size: 13px; }
+.cb-footer-bottom nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; }
+.cb-footer-bottom p { color: rgba(255,255,255,0.45); line-height: 1.6; }
+.cb-footer-bottom a:hover { color: var(--red); }
 
                 /* ═══ GET STARTED POPUP (web only) ═══ (the form inside is styled by landingPopupTheme) */
                 .cb-pop-backdrop {
@@ -883,7 +880,7 @@ export default function ChildLandingPage() {
                     .cb-form-title { font-size: 17px; }
                     .cb-actions { flex-direction: column; align-items: stretch; width: 100%; }
                     .cb-actions .cb-btn { width: 100%; }
-                    .cb-h2 { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+                    .cb-h2 { font-size: clamp(1.2rem, 5vw, 2rem); }
                     .cb-section-head { margin-bottom: 36px; }
                     .cb-agency, .cb-portfolio, .cb-why, .cb-process, .cb-testimonials, .cb-final { padding: 64px 0; }
                     .cb-feature-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -972,7 +969,7 @@ export default function ChildLandingPage() {
                 {/* ═══ SECTION 1: HERO ═══ */}
                 <section className="cb-hero">
                     <img
-                        src="/images/page/thanksgiving.webp"
+                        src="/images/page/christmas3.jpg"
                         alt=""
                         className="absolute inset-0 h-full w-full object-cover [mask-image:linear-gradient(to_bottom,black,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black,transparent)]"
                     />
@@ -1009,7 +1006,7 @@ export default function ChildLandingPage() {
                                     <span className="accent">BOOK WITH CONFIDENCE</span>
                                 </motion.h1>
                                 <motion.p variants={fadeUp} initial="hidden" animate="visible" className="cb-hero-sub">
-                                    Turn your finished manuscript into a professionally published children’s book. From formatting and cover preparation to ISBN setup and distribution, we help you move from manuscript to marketplace with a clear, guided process.
+                                    Bexley Publishing helps authors turn their finished manuscripts into professionally published children's books. From formatting and cover preparation to ISBN setup and distribution, we provide expert guidance throughout the publishing process.
                                 </motion.p>
                                 <motion.div variants={fadeUp} initial="hidden" animate="visible"><ActionButtons /></motion.div>
                                 <motion.div className="cb-hero-perks" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}>
@@ -1041,7 +1038,7 @@ export default function ChildLandingPage() {
                             <motion.div variants={staggerContainer} initial="hidden" animate={agencyInView ? "visible" : "hidden"}>
                                 <motion.div variants={fadeUp}><Eyebrow>WHY US</Eyebrow></motion.div>
                                 <motion.h2 variants={maskReveal} className="cb-h2">
-                                    CHILDREN’S BOOK <span className="accent">PUBLISHING</span> MADE SIMPLE
+                                    CHILDREN’S BOOK <span className="accent">PUBLISHING</span> MADE SIMPLE WITH <span className="accent">BEXLEY PUBLISHING</span>
                                 </motion.h2>
                                 <motion.p variants={fadeUp} className="cb-agency-body">
                                     Publishing a children’s book should feel exciting, not overwhelming. Our team helps authors prepare, publish, and distribute their books with professional support at every stage, from final files to worldwide availability.
@@ -1073,7 +1070,7 @@ export default function ChildLandingPage() {
                             <motion.h2 variants={maskReveal} initial="hidden" whileInView="visible" viewport={{ once: true }} className="cb-h2">
                                 WHY AUTHORS CHOOSE OUR <span className="accent">CHILDREN’S BOOK PUBLISHING SERVICES</span>
                             </motion.h2>
-                            <p className="cb-sub">We make children’s book publishing easier with professional guidance, clear communication, and support at every stage. From preparing your files to making your book available to readers, we help you publish with confidence.</p>
+                            <p className="cb-sub">Bexley Publishing makes children’s book publishing easier with professional guidance, clear communication, and support at every stage. From preparing your files to making your book available to readers, we help you publish with confidence.</p>
                         </div>
                         <motion.div variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="cb-why-grid">
                             {whyCards.map(({ icon: Icon, title, desc }) => (
@@ -1138,7 +1135,7 @@ export default function ChildLandingPage() {
                                 <motion.h2 variants={maskReveal} initial="hidden" whileInView="visible" viewport={{ once: true }} className="cb-h2">
                                     GET YOUR CHILDREN’S BOOK <span className="accent">PUBLISHED BY OUR EXPERTS</span>
                                 </motion.h2>
-                                <p className="cb-sub">Work with our publishing team to prepare, publish, and distribute your children’s book with professional support at every stage.</p>
+                                <p className="cb-sub">Bexley Publishing helps authors prepare, publish, and distribute their children's books with professional support at every stage</p>
                                 <ActionButtons dark />
                             </div>
                             <motion.div className="cb-final-img" initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: smoothEase }}>

@@ -4,8 +4,8 @@ import { AnimatePresence, motion, useInView, Variants } from "framer-motion";
 import {
     ArrowRight, MessageCircle, Phone, Mail, MapPin, Send, Star, X,
     ShieldCheck, Wallet, Timer, RefreshCw, Lightbulb, Clock, Award, ImageIcon, Sparkles, Palette, FileCheck,
-    Leaf,
-    Bird,
+    TreePine,
+    Gift,
 } from "lucide-react";
 import CallBar from "./CallBar";
 import ContactForm from "@/components/Contact-form";
@@ -228,7 +228,7 @@ function Wave({ fill, flip = false }: { fill: string; flip?: boolean }) {
 /* ══════════════════════════════════════════════════════════════
    HEADER
 ══════════════════════════════════════════════════════════════ */
-const TICKER_TEXT = "Thanksgiving Special! Bring Your Children’s Book to Life with Beautiful Illustrations – Get 50% OFF!";
+const TICKER_TEXT = "Bring Your Children's Story to Life with Magical Illustrations – 50% OFF This Christmas!";
 
 const TickerContent = () => (
     <span
@@ -240,9 +240,9 @@ const TickerContent = () => (
             paddingRight: 40,
         }}
     >
-        <Leaf size={18} color="#FCD34D" fill="#F59E0B" strokeWidth={2} />
+        <TreePine size={18} color="#BBF7D0" fill="#15803D" strokeWidth={2} />
         <span style={{ fontWeight: 600 }}>{TICKER_TEXT}</span>
-        <Bird size={18} color="#FDE68A" fill="#B45309" strokeWidth={2} />
+        <Gift size={18} color="#FECACA" fill="#DC2626" strokeWidth={2} />
     </span>
 );
 
@@ -525,8 +525,8 @@ function Footer() {
                 </div>
             </div>
             <div className="cb-footer-bottom">
-                <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
                 <nav aria-label="Legal">{LEGAL_LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</nav>
+                <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved. Bexley Publishing is a publishing brand operated by NY TIME PUBLISHING LLC.</p>
             </div>
         </footer>
     );
@@ -770,8 +770,9 @@ export default function ChildLandingPageIllustration() {
                 .cb-footer-line { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; margin-bottom: 8px; transition: color 0.2s ease; }
                 .cb-footer-line svg { color: var(--red); flex-shrink: 0; margin-top: 3px; }
                 a.cb-footer-line:hover { color: white; }
-                .cb-footer-bottom { max-width: 1200px; margin: 0 auto; padding: 24px 64px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; }
-                .cb-footer-bottom nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+                .cb-footer-bottom { max-width: 1200px; margin: 0 auto; padding: 24px 64px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; font-size: 13px; }
+                .cb-footer-bottom nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; }
+                .cb-footer-bottom p { color: rgba(255,255,255,0.45); line-height: 1.6; }
                 .cb-footer-bottom a:hover { color: var(--red); }
 
                 /* ═══ GET STARTED POPUP (web only) ═══ (the form inside is styled by landingPopupTheme) */
@@ -994,7 +995,7 @@ export default function ChildLandingPageIllustration() {
                 {/* ═══ SECTION 1: HERO ═══ */}
                 <section className="cb-hero">
                     <img
-                        src="/images/page/thanksgiving.webp"
+                        src="/images/page/christmas2.jpg"
                         alt=""
                         className="absolute inset-0 h-full w-full object-cover [mask-image:linear-gradient(to_bottom,black,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black,transparent)]"
                     />

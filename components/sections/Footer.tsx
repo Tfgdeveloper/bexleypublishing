@@ -32,7 +32,7 @@ const companyLinks = [
     { label: "Blogs & Insights", href: "/Blogs" },
     { label: "Pricing Plans", href: "/pricing" },
     { label: "Contact Us", href: "/contact" },
-     { label: "Reviews", href: "/reviews" },
+    { label: "Reviews", href: "/reviews" },
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms of Use", href: "/terms-of-use" },
     { label: "Refund Policy", href: "/refund-policy" },
@@ -232,15 +232,16 @@ export default function Footer() {
                     max-width: 1200px;
                     margin: 0 auto;
                     display: flex;
-                    flex-direction: row;
+                    flex-direction: column;
                     align-items: center;
-                    justify-content: space-between;
-                    gap: 16px;
+                    justify-content: center;
+                    text-align: center;
+                    gap: 10px;
                 }
 
-                .ft-copy { color: rgba(255,255,255,0.25); font-size: 12px; }
+                .ft-copy { color: rgba(255,255,255,0.25); font-size: 12px; line-height: 1.6; }
 
-                .ft-bottom-links { display: flex; align-items: center; gap: 20px; }
+                .ft-bottom-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 24px; }
 
                 .ft-bottom-link {
                     color: rgba(255,255,255,0.25);
@@ -370,7 +371,7 @@ export default function Footer() {
                     .ft-brand-desc { max-width: 100%; }
                     .ft-links-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
                     .ft-bottom { padding: 20px 40px; }
-                    .ft-bottom-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+                    .ft-bottom-inner { flex-direction: column; align-items: center; gap: 10px; }
                 }
 
                 /* ═══════════════════════════════════
@@ -614,13 +615,13 @@ export default function Footer() {
                     className="ft-bottom"
                 >
                     <div className="ft-bottom-inner">
-                        <p className="ft-copy">© 2026 Bexley Publishing LLC. All Rights Reserved.</p>
                         <div className="ft-bottom-links">
                             {companyLinks.filter((l) => ["Privacy Policy", "Terms of Use"].includes(l.label)).map((item) => (
                                 <Link key={item.label} href={item.href} className="ft-bottom-link">{item.label}</Link>
                             ))}
                             <Link href="/refund-policy" className="ft-bottom-link">Refund Policy</Link>
                         </div>
+                        <p className="ft-copy">© {new Date().getFullYear()} Bexley Publishing. All rights reserved. Bexley Publishing is a publishing brand operated by NY TIME PUBLISHING LLC.</p>
                     </div>
                 </motion.div>
 

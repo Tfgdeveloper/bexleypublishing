@@ -27,8 +27,8 @@ type VariantKey = "halloween" | "veterans";
 const VARIANTS = {
     halloween: {
         // Ends at midnight after Halloween (visitor's local time). Months are 0-based: 10 = November.
-        endsAt: new Date(2026, 10, 26, 0, 0, 0),
-        image: "/images/popup/popup6.png",
+        endsAt: new Date(2026, 11, 26, 0, 0, 0),
+        image: "/images/popup/popup7.jpg",
         title: `Claim ${DISCOUNT} off — sign up before the offer ends`,
         shell: "bg-[#140c08] ring-[#f04a14]/40",
         close: "bg-[#f04a14] hover:bg-[#ff5a22] shadow-[0_6px_16px_-4px_rgba(240,74,20,0.7)]",
